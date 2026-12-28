@@ -1,0 +1,603 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Smart CMMS Prediction Service",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/models": {
+      "get": {
+        "summary": "Models",
+        "description": "Feature order and SHA-256 versions of loaded artifacts.",
+        "operationId": "models_models_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/predict": {
+      "post": {
+        "summary": "Predict",
+        "operationId": "predict_predict_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Item"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/Engine"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Pump"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Compressor"
+                    }
+                  ],
+                  "title": "Response Predict Predict Post",
+                  "discriminator": {
+                    "propertyName": "equipment_type",
+                    "mapping": {
+                      "engine": "#/components/schemas/Engine",
+                      "pump": "#/components/schemas/Pump",
+                      "compressor": "#/components/schemas/Compressor"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/predict/{equipment_type}": {
+      "post": {
+        "summary": "Predict Machine",
+        "operationId": "predict_machine_predict__equipment_type__post",
+        "parameters": [
+          {
+            "name": "equipment_type",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "enum": [
+                "engine",
+                "pump",
+                "compressor"
+              ],
+              "type": "string",
+              "title": "Equipment Type"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Reading"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/Engine"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Pump"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Compressor"
+                    }
+                  ],
+                  "discriminator": {
+                    "propertyName": "equipment_type",
+                    "mapping": {
+                      "engine": "#/components/schemas/Engine",
+                      "pump": "#/components/schemas/Pump",
+                      "compressor": "#/components/schemas/Compressor"
+                    }
+                  },
+                  "title": "Response Predict Machine Predict  Equipment Type  Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/batch-predict": {
+      "post": {
+        "summary": "Batch",
+        "description": "Score up to 100 mixed readings in order.",
+        "operationId": "batch_batch_predict_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Batch"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "oneOf": [
+                      {
+                        "$ref": "#/components/schemas/Engine"
+                      },
+                      {
+                        "$ref": "#/components/schemas/Pump"
+                      },
+                      {
+                        "$ref": "#/components/schemas/Compressor"
+                      }
+                    ],
+                    "discriminator": {
+                      "propertyName": "equipment_type",
+                      "mapping": {
+                        "engine": "#/components/schemas/Engine",
+                        "pump": "#/components/schemas/Pump",
+                        "compressor": "#/components/schemas/Compressor"
+                      }
+                    }
+                  },
+                  "type": "array",
+                  "title": "Response Batch Batch Predict Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Batch": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Item"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "minItems": 1,
+            "title": "Items"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "Batch"
+      },
+      "Compressor": {
+        "properties": {
+          "equipment_type": {
+            "type": "string",
+            "const": "compressor",
+            "title": "Equipment Type"
+          },
+          "equipment_id": {
+            "type": "string",
+            "title": "Equipment Id"
+          },
+          "model_used": {
+            "type": "string",
+            "title": "Model Used"
+          },
+          "model_version": {
+            "type": "string",
+            "title": "Model Version"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Timestamp"
+          },
+          "is_anomaly": {
+            "type": "boolean",
+            "title": "Is Anomaly"
+          },
+          "anomaly_score": {
+            "type": "number",
+            "title": "Anomaly Score"
+          },
+          "normalized_risk": {
+            "type": "number",
+            "title": "Normalized Risk"
+          },
+          "risk_level": {
+            "type": "string",
+            "title": "Risk Level"
+          }
+        },
+        "type": "object",
+        "required": [
+          "equipment_type",
+          "equipment_id",
+          "model_used",
+          "model_version",
+          "timestamp",
+          "is_anomaly",
+          "anomaly_score",
+          "normalized_risk",
+          "risk_level"
+        ],
+        "title": "Compressor"
+      },
+      "Engine": {
+        "properties": {
+          "equipment_type": {
+            "type": "string",
+            "const": "engine",
+            "title": "Equipment Type"
+          },
+          "equipment_id": {
+            "type": "string",
+            "title": "Equipment Id"
+          },
+          "model_used": {
+            "type": "string",
+            "title": "Model Used"
+          },
+          "model_version": {
+            "type": "string",
+            "title": "Model Version"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Timestamp"
+          },
+          "prediction": {
+            "type": "string",
+            "title": "Prediction"
+          },
+          "risk_score": {
+            "type": "number",
+            "title": "Risk Score"
+          },
+          "failure_type": {
+            "type": "string",
+            "title": "Failure Type"
+          }
+        },
+        "type": "object",
+        "required": [
+          "equipment_type",
+          "equipment_id",
+          "model_used",
+          "model_version",
+          "timestamp",
+          "prediction",
+          "risk_score",
+          "failure_type"
+        ],
+        "title": "Engine"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "Item": {
+        "properties": {
+          "equipment_id": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Equipment Id"
+          },
+          "sensor_data": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "number",
+                  "maximum": 3e+38,
+                  "minimum": -3e+38
+                },
+                "type": "array"
+              },
+              {
+                "additionalProperties": {
+                  "type": "number",
+                  "maximum": 3e+38,
+                  "minimum": -3e+38
+                },
+                "type": "object"
+              }
+            ],
+            "title": "Sensor Data",
+            "description": "One row in /models order or exact feature names."
+          },
+          "observed_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Observed At",
+            "description": "Required for candidate pumps. Send at 1 Hz."
+          },
+          "equipment_type": {
+            "type": "string",
+            "enum": [
+              "engine",
+              "pump",
+              "compressor"
+            ],
+            "title": "Equipment Type"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "equipment_id",
+          "sensor_data",
+          "equipment_type"
+        ],
+        "title": "Item"
+      },
+      "Pump": {
+        "properties": {
+          "equipment_type": {
+            "type": "string",
+            "const": "pump",
+            "title": "Equipment Type"
+          },
+          "equipment_id": {
+            "type": "string",
+            "title": "Equipment Id"
+          },
+          "model_used": {
+            "type": "string",
+            "title": "Model Used"
+          },
+          "model_version": {
+            "type": "string",
+            "title": "Model Version"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Timestamp"
+          },
+          "prediction": {
+            "type": "string",
+            "title": "Prediction"
+          },
+          "failure_stage": {
+            "type": "integer",
+            "title": "Failure Stage"
+          },
+          "severity": {
+            "type": "string",
+            "title": "Severity"
+          },
+          "risk_score": {
+            "type": "number",
+            "title": "Risk Score"
+          },
+          "recommended_action": {
+            "type": "string",
+            "title": "Recommended Action"
+          },
+          "urgency": {
+            "type": "string",
+            "title": "Urgency"
+          },
+          "timeline_hours": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Timeline Hours"
+          },
+          "history_count": {
+            "type": "integer",
+            "title": "History Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "equipment_type",
+          "equipment_id",
+          "model_used",
+          "model_version",
+          "timestamp",
+          "prediction",
+          "failure_stage",
+          "severity",
+          "risk_score",
+          "recommended_action",
+          "urgency",
+          "timeline_hours",
+          "history_count"
+        ],
+        "title": "Pump"
+      },
+      "Reading": {
+        "properties": {
+          "equipment_id": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Equipment Id"
+          },
+          "sensor_data": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "number",
+                  "maximum": 3e+38,
+                  "minimum": -3e+38
+                },
+                "type": "array"
+              },
+              {
+                "additionalProperties": {
+                  "type": "number",
+                  "maximum": 3e+38,
+                  "minimum": -3e+38
+                },
+                "type": "object"
+              }
+            ],
+            "title": "Sensor Data",
+            "description": "One row in /models order or exact feature names."
+          },
+          "observed_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Observed At",
+            "description": "Required for candidate pumps. Send at 1 Hz."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "equipment_id",
+          "sensor_data"
+        ],
+        "title": "Reading"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

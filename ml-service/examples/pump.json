@@ -1,0 +1,32 @@
+{
+  "equipment_id": "DEMO-pump",
+  "equipment_type": "pump",
+  "sensor_data": {
+    "Phase1_Voltage": 1.0,
+    "Phase2_Voltage": 1.0,
+    "Phase3_Voltage": 1.0,
+    "Phase1_Current": 1.0,
+    "Phase2_Current": 1.0,
+    "Phase3_Current": 1.0,
+    "Active_Power": 1.0,
+    "Reactive_Power": 1.0,
+    "Power_Factor": 1.0,
+    "Frequency": 1.0,
+    "Stator_Temperature": 1.0,
+    "Bearing_Temperature": 1.0,
+    "Ambient_Temperature": 1.0,
+    "Inlet_Pressure": 1.0,
+    "Outlet_Pressure": 1.0,
+    "Flow_Rate": 1.0,
+    "Vibration_X": 1.0,
+    "Vibration_Y": 1.0,
+    "Vibration_Z": 1.0,
+    "Motor_Speed": 1.0,
+    "Torque": 1.0,
+    "Insulation_Resistance": 1.0,
+    "Oil_Level": 1.0,
+    "Current_Unbalance": 1.0,
+    "THD_Current": 1.0,
+    "Bearing_FFT_Harmonics": 1.0
+  }
+}

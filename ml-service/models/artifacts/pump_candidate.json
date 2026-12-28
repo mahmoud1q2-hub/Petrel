@@ -1,0 +1,338 @@
+{
+  "selected": {
+    "window": 5,
+    "threshold": 1.09,
+    "feature": "Vibration_Z",
+    "first_critical_delay_rows": 2,
+    "test": {
+      "precision": 0.9842767295597484,
+      "recall": 0.9660493827160493,
+      "f1": 0.9750778816199377,
+      "accuracy": 0.9805812757201646,
+      "false_alarms": 20,
+      "missed": 44,
+      "confusion_matrix": [
+        [
+          32065,
+          109,
+          0,
+          208,
+          18
+        ],
+        [
+          243,
+          1914,
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          0,
+          1728,
+          0,
+          0
+        ],
+        [
+          129,
+          0,
+          0,
+          1166,
+          1
+        ],
+        [
+          44,
+          0,
+          0,
+          0,
+          1252
+        ]
+      ]
+    }
+  },
+  "baseline_sha256": "245850c1bb447ec7b939d26d64a75375a47997e6365ac029bfbc8838ebcd00c5",
+  "sklearn": "1.6.1",
+  "selection": "Maximum validation class 4 F1, then shortest window, then highest threshold",
+  "original_split": {
+    "window": 15,
+    "threshold": 1.03,
+    "validation": {
+      "precision": 0.9992289899768697,
+      "recall": 1.0,
+      "f1": 0.9996143463170073,
+      "accuracy": 0.9806584362139917,
+      "false_alarms": 1,
+      "missed": 0,
+      "confusion_matrix": [
+        [
+          32031,
+          131,
+          0,
+          237,
+          1
+        ],
+        [
+          230,
+          1923,
+          0,
+          7,
+          0
+        ],
+        [
+          0,
+          0,
+          1728,
+          0,
+          0
+        ],
+        [
+          146,
+          0,
+          0,
+          1150,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1296
+        ]
+      ]
+    },
+    "baseline": {
+      "precision": 0.33946251768033947,
+      "recall": 0.7407407407407407,
+      "f1": 0.4655674102812803,
+      "accuracy": 0.9261316872427984,
+      "false_alarms": 1868,
+      "missed": 336,
+      "confusion_matrix": [
+        [
+          30240,
+          107,
+          0,
+          208,
+          1845
+        ],
+        [
+          226,
+          1913,
+          0,
+          2,
+          19
+        ],
+        [
+          0,
+          0,
+          1728,
+          0,
+          0
+        ],
+        [
+          125,
+          0,
+          0,
+          1167,
+          4
+        ],
+        [
+          330,
+          3,
+          0,
+          3,
+          960
+        ]
+      ]
+    },
+    "candidate": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "accuracy": 0.9822273662551441,
+      "false_alarms": 0,
+      "missed": 0,
+      "confusion_matrix": [
+        [
+          32083,
+          109,
+          0,
+          208,
+          0
+        ],
+        [
+          243,
+          1915,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          1728,
+          0,
+          0
+        ],
+        [
+          129,
+          0,
+          0,
+          1167,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1296
+        ]
+      ]
+    },
+    "test_rows": 38880,
+    "first_critical_delay_rows": 3
+  },
+  "separate_120_row_blocks": {
+    "window": 5,
+    "threshold": 1.09,
+    "validation": {
+      "precision": 0.9445692883895132,
+      "recall": 0.9553030303030303,
+      "f1": 0.9499058380414312,
+      "accuracy": 0.9766975308641975,
+      "false_alarms": 74,
+      "missed": 59,
+      "confusion_matrix": [
+        [
+          32015,
+          109,
+          0,
+          204,
+          72
+        ],
+        [
+          163,
+          1993,
+          0,
+          2,
+          2
+        ],
+        [
+          0,
+          0,
+          1680,
+          0,
+          0
+        ],
+        [
+          295,
+          0,
+          0,
+          1025,
+          0
+        ],
+        [
+          58,
+          0,
+          0,
+          1,
+          1261
+        ]
+      ]
+    },
+    "baseline": {
+      "precision": 0.3929440389294404,
+      "recall": 0.7340909090909091,
+      "f1": 0.5118858954041204,
+      "accuracy": 0.9335133744855967,
+      "false_alarms": 1497,
+      "missed": 351,
+      "confusion_matrix": [
+        [
+          30594,
+          113,
+          0,
+          213,
+          1480
+        ],
+        [
+          241,
+          1903,
+          0,
+          6,
+          10
+        ],
+        [
+          0,
+          0,
+          1680,
+          0,
+          0
+        ],
+        [
+          164,
+          0,
+          0,
+          1149,
+          7
+        ],
+        [
+          342,
+          5,
+          0,
+          4,
+          969
+        ]
+      ]
+    },
+    "candidate": {
+      "precision": 0.9481203007518797,
+      "recall": 0.9553030303030303,
+      "f1": 0.9516981132075472,
+      "accuracy": 0.9772119341563786,
+      "false_alarms": 69,
+      "missed": 59,
+      "confusion_matrix": [
+        [
+          32001,
+          115,
+          0,
+          216,
+          68
+        ],
+        [
+          250,
+          1904,
+          0,
+          6,
+          0
+        ],
+        [
+          0,
+          0,
+          1679,
+          0,
+          1
+        ],
+        [
+          171,
+          0,
+          0,
+          1149,
+          0
+        ],
+        [
+          58,
+          0,
+          0,
+          1,
+          1261
+        ]
+      ]
+    },
+    "test_rows": 38880
+  },
+  "limitation": "One critical episode. Original history crosses row splits. Block check refits and resets history per block."
+}

@@ -1,0 +1,21 @@
+{
+  "equipment_id": "DEMO-compressor",
+  "equipment_type": "compressor",
+  "sensor_data": {
+    "TP2": 1.0,
+    "TP3": 1.0,
+    "H1": 1.0,
+    "DV_pressure": 1.0,
+    "Reservoirs": 1.0,
+    "Oil_temperature": 1.0,
+    "Motor_current": 1.0,
+    "COMP": 1.0,
+    "DV_eletric": 1.0,
+    "Towers": 1.0,
+    "MPG": 1.0,
+    "LPS": 1.0,
+    "Pressure_switch": 1.0,
+    "Oil_level": 1.0,
+    "Caudal_impulses": 1.0
+  }
+}

@@ -1,0 +1,218 @@
+{
+  "engine": {
+    "model": "ExtraTrees",
+    "feature_names": [
+      "sensor_1",
+      "sensor_2",
+      "sensor_3",
+      "sensor_4",
+      "sensor_5",
+      "sensor_6",
+      "sensor_7",
+      "sensor_8",
+      "sensor_9",
+      "sensor_10",
+      "sensor_11",
+      "sensor_12",
+      "sensor_13",
+      "sensor_14",
+      "sensor_15",
+      "sensor_16",
+      "sensor_17",
+      "sensor_18",
+      "sensor_19",
+      "sensor_20",
+      "sensor_21",
+      "op_setting_1",
+      "op_setting_2",
+      "op_setting_3"
+    ],
+    "train_size": 16138,
+    "val_size": 2242,
+    "test_size": 2251,
+    "test_accuracy": 0.9586850288760551,
+    "confusion_matrix": [
+      [
+        1913,
+        28
+      ],
+      [
+        65,
+        245
+      ]
+    ],
+    "class_labels": [
+      0,
+      1
+    ],
+    "test_f1": 0.8404802744425386,
+    "test_recall": 0.7903225806451613,
+    "test_precision": 0.8974358974358975,
+    "test_auc": 0.9874989612936464,
+    "test_pr_auc": 0.9370361131049862,
+    "test_brier": 0.032281636927755465,
+    "test_logloss": 0.11454933734566512
+  },
+  "pump": {
+    "model": "RandomForest",
+    "feature_names": [
+      "Phase1_Voltage",
+      "Phase2_Voltage",
+      "Phase3_Voltage",
+      "Phase1_Current",
+      "Phase2_Current",
+      "Phase3_Current",
+      "Active_Power",
+      "Reactive_Power",
+      "Power_Factor",
+      "Frequency",
+      "Stator_Temperature",
+      "Bearing_Temperature",
+      "Ambient_Temperature",
+      "Inlet_Pressure",
+      "Outlet_Pressure",
+      "Flow_Rate",
+      "Vibration_X",
+      "Vibration_Y",
+      "Vibration_Z",
+      "Motor_Speed",
+      "Torque",
+      "Insulation_Resistance",
+      "Oil_Level",
+      "Current_Unbalance",
+      "THD_Current",
+      "Bearing_FFT_Harmonics"
+    ],
+    "train_size": 181440,
+    "val_size": 38880,
+    "test_size": 38880,
+    "test_accuracy": 0.9261316872427984,
+    "confusion_matrix": [
+      [
+        30240,
+        107,
+        0,
+        208,
+        1845
+      ],
+      [
+        226,
+        1913,
+        0,
+        2,
+        19
+      ],
+      [
+        0,
+        0,
+        1728,
+        0,
+        0
+      ],
+      [
+        125,
+        0,
+        0,
+        1167,
+        4
+      ],
+      [
+        330,
+        3,
+        0,
+        3,
+        960
+      ]
+    ],
+    "class_labels": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "test_f1_weighted": 0.9357952170622695,
+    "test_f1_macro": 0.8415105283846005,
+    "classification_report": {
+      "0": {
+        "precision": 0.9779761327253323,
+        "recall": 0.9333333333333333,
+        "f1-score": 0.9551333680769413,
+        "support": 32400.0
+      },
+      "1": {
+        "precision": 0.9456253089471083,
+        "recall": 0.8856481481481482,
+        "f1-score": 0.9146545541477409,
+        "support": 2160.0
+      },
+      "2": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 1728.0
+      },
+      "3": {
+        "precision": 0.8456521739130435,
+        "recall": 0.9004629629629629,
+        "f1-score": 0.8721973094170403,
+        "support": 1296.0
+      },
+      "4": {
+        "precision": 0.33946251768033947,
+        "recall": 0.7407407407407407,
+        "f1-score": 0.4655674102812803,
+        "support": 1296.0
+      },
+      "accuracy": 0.9261316872427984,
+      "macro avg": {
+        "precision": 0.8217432266531647,
+        "recall": 0.892037037037037,
+        "f1-score": 0.8415105283846005,
+        "support": 38880.0
+      },
+      "weighted avg": {
+        "precision": 0.9514631174879513,
+        "recall": 0.9261316872427984,
+        "f1-score": 0.9357952170622695,
+        "support": 38880.0
+      }
+    },
+    "class_recall": [
+      0.9333333333333333,
+      0.8856481481481482,
+      1.0,
+      0.9004629629629629,
+      0.7407407407407407
+    ],
+    "class_4_precision": 0.33946251768033947,
+    "class_4_recall": 0.7407407407407407
+  },
+  "compressor": {
+    "model": "IsolationForest",
+    "feature_names": [
+      "TP2",
+      "TP3",
+      "H1",
+      "DV_pressure",
+      "Reservoirs",
+      "Oil_temperature",
+      "Motor_current",
+      "COMP",
+      "DV_eletric",
+      "Towers",
+      "MPG",
+      "LPS",
+      "Pressure_switch",
+      "Oil_level",
+      "Caudal_impulses"
+    ],
+    "train_size": 1365253,
+    "eval_size": 151695,
+    "contamination": 0.1,
+    "train_anomaly_count": 136469,
+    "train_anomaly_percentage": 9.995876222209363,
+    "eval_anomaly_count": 18533,
+    "eval_anomaly_percentage": 12.217278090906094
+  }
+}

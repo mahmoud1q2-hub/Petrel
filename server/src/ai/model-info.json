@@ -1,0 +1,36 @@
+{
+  "engine": {
+    "label": "Engine",
+    "dataset": "NASA C-MAPSS train_FD001",
+    "what": "Probability that the machine reaches failure within 30 cycles.",
+    "caution": "Trained on NASA C-MAPSS turbofan engine data (24 values). Only use it on machines whose sensors match.",
+    "metrics": {
+      "Test accuracy": 0.9586850288760551,
+      "Precision": 0.8974358974358975,
+      "Recall": 0.7903225806451613,
+      "F1": 0.8404802744425386,
+      "AUC": 0.9874989612936464
+    }
+  },
+  "pump": {
+    "label": "Pump",
+    "dataset": "MBG12_1sec_data.csv",
+    "what": "Fault stage from 0 (healthy) to 4 (critical).",
+    "caution": "Baseline critical-stage precision is low (33.95%) and recall 74.07%: expect false alarms. Stages are a severity scale, not a probability.",
+    "metrics": {
+      "Test accuracy": 0.9261316872427984,
+      "F1 (macro)": 0.8415105283846005,
+      "Critical precision": 0.33946251768033947,
+      "Critical recall": 0.7407407407407407
+    }
+  },
+  "compressor": {
+    "label": "Compressor",
+    "dataset": "MetroPT3",
+    "what": "Anomaly detection against normal operation (IsolationForest).",
+    "caution": "Unsupervised. An anomaly score is not a failure probability and the model was not validated on labelled failures.",
+    "metrics": {
+      "Anomalies in evaluation data": 0.12217278090906093
+    }
+  }
+}

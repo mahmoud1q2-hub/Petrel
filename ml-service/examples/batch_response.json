@@ -1,0 +1,38 @@
+[
+  {
+    "equipment_type": "engine",
+    "prediction": "normal",
+    "risk_score": 0.2766303243531191,
+    "failure_type": "normal",
+    "model_used": "ExtraTrees",
+    "timestamp": "2026-12-24T16:09:32.544707",
+    "equipment_id": "DEMO-engine",
+    "model_version": "4ab1f22166c0fc51a386375e38f36a53ed65eb085148e0c10a509c22a7b28fa2"
+  },
+  {
+    "equipment_type": "pump",
+    "prediction": "Failure stage 2",
+    "failure_stage": 2,
+    "severity": "MODERATE_FAULT",
+    "risk_score": 0.5,
+    "recommended_action": "Schedule maintenance within 1-2 weeks",
+    "urgency": "high",
+    "timeline_hours": 24,
+    "model_used": "RandomForest",
+    "timestamp": "2026-12-24T16:09:32.576046",
+    "equipment_id": "DEMO-pump",
+    "model_version": "245850c1bb447ec7b939d26d64a75375a47997e6365ac029bfbc8838ebcd00c5",
+    "history_count": 1
+  },
+  {
+    "equipment_type": "compressor",
+    "is_anomaly": true,
+    "anomaly_score": -0.13523444131493212,
+    "normalized_risk": 0.13523444131493212,
+    "risk_level": "anomaly",
+    "model_used": "IsolationForest",
+    "timestamp": "2026-12-24T16:09:32.587375",
+    "equipment_id": "DEMO-compressor",
+    "model_version": "2251b0465722dd701d76f5c9703eb1d81a450eee249da0db6dbf74e5555707e4"
+  }
+]

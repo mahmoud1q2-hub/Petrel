@@ -1,0 +1,28 @@
+{
+  "name": "petrel-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "db:init": "node db/init.js",
+    "db:seed": "node db/seed.js",
+    "db:demo": "node db/seed-live.js",
+    "create-admin": "node db/create-admin.js",
+    "db:migrate": "node db/migrate-plants.js",
+    "db:migrate-ai": "node db/migrate-ai.js",
+    "db:migrate-live": "node db/migrate-live.js",
+    "simulate": "node tools/simulate.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^1.4.5-lts.1",
+    "mysql2": "^3.11.0",
+    "xlsx": "^0.18.5"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "equipment_id": "DEMO-engine",
+  "equipment_type": "engine",
+  "sensor_data": {
+    "sensor_1": 1.0,
+    "sensor_2": 1.0,
+    "sensor_3": 1.0,
+    "sensor_4": 1.0,
+    "sensor_5": 1.0,
+    "sensor_6": 1.0,
+    "sensor_7": 1.0,
+    "sensor_8": 1.0,
+    "sensor_9": 1.0,
+    "sensor_10": 1.0,
+    "sensor_11": 1.0,
+    "sensor_12": 1.0,
+    "sensor_13": 1.0,
+    "sensor_14": 1.0,
+    "sensor_15": 1.0,
+    "sensor_16": 1.0,
+    "sensor_17": 1.0,
+    "sensor_18": 1.0,
+    "sensor_19": 1.0,
+    "sensor_20": 1.0,
+    "sensor_21": 1.0,
+    "op_setting_1": 1.0,
+    "op_setting_2": 1.0,
+    "op_setting_3": 1.0
+  }
+}
